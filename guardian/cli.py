@@ -21,7 +21,7 @@ Usage:
 import argparse
 import json
 import os
-import subprocess
+import subprocess  # nosec B404
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
