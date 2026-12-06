@@ -17,7 +17,7 @@ import urllib.request
 PROMPT = (
     "You are a commit-message reviewer. Analyse this commit message "
     "against the Conventional Commits spec and return JSON only: "
-    '{"suggestion": "<type>: <subject>", "reason": "<one sentence>"}. '
+    '{{\\"suggestion\\": \\"<type>: <subject>\\", \\"reason\\": \\"<one sentence>\\"}}. '
     "Message: {message}"
 )
 
