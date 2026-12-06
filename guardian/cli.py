@@ -21,7 +21,7 @@ Usage:
 import argparse
 import json
 import os
-import subprocess
+import subprocess  # nosec B404
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -64,7 +64,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def messages_from_git(range_spec: str) -> list[str]:
-    out = subprocess.check_output(["git", "log", "--format=%s", range_spec], text=True)
+    out = subprocess.check_output(["git", "log", "--format=%s", range_spec], text=True)  # nosec
     return [line for line in out.splitlines() if line.strip()]
 
 

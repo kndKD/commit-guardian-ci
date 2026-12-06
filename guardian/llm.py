@@ -17,7 +17,7 @@ import urllib.request
 PROMPT = (
     "You are a commit-message reviewer. Analyse this commit message "
     "against the Conventional Commits spec and return JSON only: "
-    '{"suggestion": "<type>: <subject>", "reason": "<one sentence>"}. '
+    '{{\\"suggestion\\": \\"<type>: <subject>\\", \\"reason\\": \\"<one sentence>\\"}}. '
     "Message: {message}"
 )
 
@@ -30,7 +30,7 @@ def _post(
         data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json", **(headers or {})},
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # nosec B310
         return json.loads(resp.read().decode())
 
 

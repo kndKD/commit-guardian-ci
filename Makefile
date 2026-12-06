@@ -10,7 +10,10 @@ lint:
 	$(PYTHON) -m ruff check .
 
 coverage:
-	$(PYTHON) -m pytest -q --cov=app --cov=guardian --cov-report=term-missing
+	$(PYTHON) -m pytest -q --cov=app --cov=guardian --cov-report=term-missing --cov-fail-under=85
+
+security:
+	$(PYTHON) -m bandit -r app guardian
 
 run:
 	./scripts/run.sh

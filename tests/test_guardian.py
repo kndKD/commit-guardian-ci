@@ -81,3 +81,40 @@ def test_cli_quiet_shows_non_compliant():
 def test_cli_no_input_is_usage_error():
     code, _out = _run_cli([])
     assert code == 2
+
+def test_cli_stdin(monkeypatch):
+    monkeypatch.setattr("sys.stdin", io.StringIO("feat: add login endpoint\nadded stuff\n"))
+    code, out = _run_cli(["--stdin"])
+    assert code == 1
+    assert "feat: add login endpoint" in out
+    assert "added stuff" in out
+
+
+def test_cli_from_git(monkeypatch):
+    def fake_git(range_spec):
+        return ["feat: commit one", "added stuff"]
+
+    monkeypatch.setattr("guardian.cli.messages_from_git", fake_git)
+    code, out = _run_cli(["--from-git", "HEAD~2..HEAD"])
+    assert code == 1
+    assert "feat: commit one" in out
+
+
+def test_cli_with_llm(monkeypatch):
+    def fake_llm(msg):
+        return "feat: improved via llm"
+
+    monkeypatch.setattr("guardian.cli.suggest_via_llm", fake_llm)
+    code, out = _run_cli(["--llm", "added stuff"])
+    assert code == 1
+    assert "feat: improved via llm" in out
+
+
+def test_messages_from_git_real(monkeypatch):
+    def fake_check_output(cmd, text=True):
+        return "feat: real git commit 1\nfix: real git commit 2\n"
+
+    monkeypatch.setattr("subprocess.check_output", fake_check_output)
+    from guardian.cli import messages_from_git
+    res = messages_from_git("HEAD~2..HEAD")
+    assert res == ["feat: real git commit 1", "fix: real git commit 2"]
